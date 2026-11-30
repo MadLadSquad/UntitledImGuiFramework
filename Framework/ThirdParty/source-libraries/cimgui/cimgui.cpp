@@ -2389,6 +2389,11 @@ CIMGUI_API bool           cimgui::ImGui_IsItemFocused(void)
     return ::ImGui::IsItemFocused();
 }
 
+CIMGUI_API bool           cimgui::ImGui_IsItemDisabled(void)
+{
+    return ::ImGui::IsItemDisabled();
+}
+
 CIMGUI_API bool           cimgui::ImGui_IsItemClicked(void)
 {
     return ::ImGui::IsItemClicked(0);
