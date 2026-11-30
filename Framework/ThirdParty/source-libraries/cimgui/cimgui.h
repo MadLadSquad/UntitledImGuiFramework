@@ -12,7 +12,7 @@
 #define DEAR_BINDINGS_VERSION_NUMBER 29
 #endif
 
-// dear imgui, v1.93.1 WIP
+// dear imgui, v1.93.1
 // (headers)
 
 // Help:
@@ -44,10 +44,10 @@
 // Library Version
 // (Integer encoded as XYYZZ for use in #if preprocessor conditionals, e.g. '#if IMGUI_VERSION_NUM >= 12345')
 #ifndef DEAR_BINDINGS_INTERNAL_GLUE_CODE
-#define IMGUI_VERSION       "1.93.1 WIP"
+#define IMGUI_VERSION       "1.93.1"
 #endif // #ifndef DEAR_BINDINGS_INTERNAL_GLUE_CODE
 #ifndef DEAR_BINDINGS_INTERNAL_GLUE_CODE
-#define IMGUI_VERSION_NUM   19303
+#define IMGUI_VERSION_NUM   19310
 #endif // #ifndef DEAR_BINDINGS_INTERNAL_GLUE_CODE
 #define IMGUI_HAS_TABLE              // Added BeginTable() - from IMGUI_VERSION_NUM >= 18000
 #define IMGUI_HAS_TEXTURES           // Added ImGuiBackendFlags_RendererHasTextures - from IMGUI_VERSION_NUM >= 19198
@@ -1165,6 +1165,7 @@ CIMGUI_API void ImGui_SetNextItemAllowOverlap(void);  // allow next item to be o
 CIMGUI_API bool           ImGui_IsItemHovered(ImGuiHoveredFlags flags /* = 0 */);          // is the last item hovered? (and usable, aka not blocked by a popup, etc.). See ImGuiHoveredFlags for more options.
 CIMGUI_API bool           ImGui_IsItemActive(void);                                        // is the last item active? (e.g. button being held, text field being edited. This will continuously return true while holding mouse button on an item. Items that don't interact will always return false)
 CIMGUI_API bool           ImGui_IsItemFocused(void);                                       // is the last item focused for keyboard/gamepad navigation?
+CIMGUI_API bool           ImGui_IsItemDisabled(void);                                      // is the last item disabled? (e.g. typically in a BeginDisabled()/EndDisabled() block)
 CIMGUI_API bool           ImGui_IsItemClicked(void);                                       // Implied mouse_button = 0
 CIMGUI_API bool           ImGui_IsItemClickedEx(ImGuiMouseButton mouse_button /* = 0 */);  // is the last item hovered and mouse clicked on? (**)  == IsMouseClicked(mouse_button) && IsItemHovered()Important. (**) this is NOT equivalent to the behavior of e.g. Button(). Read comments in function definition.
 CIMGUI_API bool           ImGui_IsItemVisible(void);                                       // is the last item visible? (items may be out of sight because of clipping/scrolling)
