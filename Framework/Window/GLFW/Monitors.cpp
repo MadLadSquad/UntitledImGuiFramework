@@ -118,3 +118,29 @@ void* UImGui::MonitorGLFW::getPlatformHandle(MonitorData& data) noexcept
     return reinterpret_cast<void*>(glfwGetX11Monitor(reinterpret_cast<GLFWmonitor*>(data.id)));
 #endif
 }
+
+UImGui::TVector<UImGui::VideoMode> UImGui::MonitorGLFW::getVideoModes(MonitorData& data) noexcept
+{
+    TVector<VideoMode> result{};
+#ifndef __EMSCRIPTEN__
+    int count = 0;
+    // Already sorted from the smallest to the largest, by GLFW
+    const GLFWvidmode* modes = glfwGetVideoModes(reinterpret_cast<GLFWmonitor*>(data.id), &count);
+    if (modes == nullptr)
+        return result;
+
+    result.reserve(count);
+    for (int i = 0; i < count; i++)
+        result.push_back(VideoMode{ modes[i].width, modes[i].height, modes[i].refreshRate });
+#endif
+    return result;
+}
+
+UImGui::VideoMode UImGui::MonitorGLFW::getCurrentVideoMode(MonitorData& data) noexcept
+{
+#ifndef __EMSCRIPTEN__
+    if (const GLFWvidmode* mode = glfwGetVideoMode(reinterpret_cast<GLFWmonitor*>(data.id)); mode != nullptr)
+        return VideoMode{ mode->width, mode->height, mode->refreshRate };
+#endif
+    return VideoMode{ 0, 0, 0 };
+}

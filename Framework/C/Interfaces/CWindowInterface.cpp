@@ -83,19 +83,47 @@ UImGui_FVector2* UImGui_Window_getWindowSizeSetting()
     return &UImGui::Window::getWindowSizeSetting();
 }
 
-bool UImGui_Window_getWindowFullscreen()
+UImGui_WindowFullscreenMode UImGui_Window_getWindowFullscreen()
 {
     return UImGui::Window::getWindowFullscreen();
 }
 
-bool* UImGui_Window_getWindowFullscreenSetting()
+UImGui_WindowFullscreenMode* UImGui_Window_getWindowFullscreenSetting()
 {
     return &UImGui::Window::getWindowFullscreenSetting();
 }
 
-void UImGui_Window_setWindowFullscreen(const bool bFullscreen)
+void UImGui_Window_setWindowFullscreen(const UImGui_WindowFullscreenMode mode, UImGui_MonitorData* monitor, const UImGui_VideoMode videoMode)
 {
-    UImGui::Window::setWindowFullscreen(bFullscreen);
+    UImGui::Monitor m{};
+    if (monitor != nullptr)
+        m.get() = *monitor;
+    UImGui::Window::setWindowFullscreen(mode, m, videoMode);
+}
+
+UImGui_String UImGui_Window_getWindowMonitorSetting()
+{
+    return UImGui::Window::getWindowMonitorSetting().c_str();
+}
+
+void UImGui_Window_setWindowMonitorSetting(const UImGui_String name)
+{
+    UImGui::Window::getWindowMonitorSetting() = name != nullptr ? name : "";
+}
+
+UImGui_VideoMode* UImGui_Window_getWindowVideoModeSetting()
+{
+    return &UImGui::Window::getWindowVideoModeSetting();
+}
+
+UImGui_MonitorData UImGui_Window_getWindowMonitorFromSetting()
+{
+    return UImGui::Window::getWindowMonitorFromSetting().get();
+}
+
+UImGui_FVector2 UImGui_Window_getWindowRestoredSize()
+{
+    return UImGui::Window::getWindowRestoredSize();
 }
 
 void UImGui_Window_saveSettings(const bool bSaveKeybinds)
@@ -376,7 +404,7 @@ UImGui_MonitorData* UImGui_Window_getMonitors(size_t* size)
     *size = m.size();
 
     auto& monitors = UImGui::Global::get().deallocationStruct.monitors;
-    if (monitors.empty())
+    if (m.empty())
         return nullptr;
 
     monitors.clear();

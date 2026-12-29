@@ -25,7 +25,12 @@ namespace UImGui
         bool bLoadLayout = true;
         bool bSaveLayout = true;
 
-        bool fullscreen = false;
+        WindowFullscreenMode fullscreen = UIMGUI_WINDOW_FULLSCREEN_MODE_WINDOWED;
+        // The name of the monitor to put the window on. Empty means the primary monitor
+        FString monitorName{};
+        // The video mode for exclusive fullscreen. Zeroes mean the monitor's current mode
+        VideoMode videoMode = { .width = 0, .height = 0, .refreshRate = 0 };
+
         bool bResizeable = true;
 
         bool bSurfaceTransparent = false;
@@ -131,9 +136,22 @@ namespace UImGui
         virtual FVector2 getWindowSize() noexcept = 0;
         virtual FVector2& getWindowSizeSetting() noexcept = 0;
 
-        virtual bool getWindowFullscreen() noexcept = 0;
-        virtual bool& getWindowFullscreenSetting() noexcept = 0;
-        virtual void setWindowFullscreen(bool bFullscreen) noexcept = 0;
+        virtual WindowFullscreenMode getWindowFullscreen() noexcept = 0;
+        virtual WindowFullscreenMode& getWindowFullscreenSetting() noexcept = 0;
+        // Switches the live window between windowed, borderless and exclusive fullscreen; doesn't touch the settings.
+        // An empty monitor means the primary one for fullscreen, and leaves a windowed window where it is. A zeroed
+        // video mode, or one the monitor doesn't support, means the monitor's current mode. Only exclusive fullscreen
+        // uses the video mode
+        virtual void setWindowFullscreen(WindowFullscreenMode mode, Monitor monitor, VideoMode videoMode) noexcept = 0;
+
+        FString& getWindowMonitorSetting() noexcept;
+        VideoMode& getWindowVideoModeSetting() noexcept;
+
+        // Finds the monitor called windowData.monitorName, or the primary one when there is none by that name
+        Monitor getWindowMonitorFromSetting() noexcept;
+        // The size in screen coordinates the window goes back to when it leaves fullscreen, or its current size when it
+        // is windowed already
+        virtual FVector2 getWindowRestoredSize() noexcept = 0;
 
         virtual void saveSettings(bool bSaveKeybinds) noexcept;
         void openConfig() noexcept;
@@ -242,7 +260,7 @@ namespace UImGui
         TVector<TFunction<void(bool)>> windowIconifiedCallbackList;
         TVector<TFunction<void(FVector2)>> windowPositionChangeCallbackList;
         TVector<TFunction<void(FVector2)>> windowContentScaleChangeCallbackList;
-        TVector<TFunction<void(void)>> windowRefreshCallbackList;
+        TVector<TFunction<void()>> windowRefreshCallbackList;
         TVector<TFunction<void(bool)>> windowMaximisedCallbackList;
         TVector<TFunction<void(String)>> dragDropPathCallbackList;
 

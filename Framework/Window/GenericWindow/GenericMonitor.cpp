@@ -2,7 +2,7 @@
 #include "GenericWindow.hpp"
 #include <Core/Interfaces/WindowInterface.hpp>
 
-UImGui::FVector4 UImGui::Monitor::getWorkArea() noexcept
+UImGui::FVector4 UImGui::Monitor::getWorkArea() const noexcept
 {
 #ifndef __EMSCRIPTEN__
     return Window::get()->monitor->getWorkArea(data);
@@ -11,7 +11,7 @@ UImGui::FVector4 UImGui::Monitor::getWorkArea() noexcept
 #endif
 }
 
-double UImGui::Monitor::getContentScale() noexcept
+double UImGui::Monitor::getContentScale() const noexcept
 {
 #ifndef __EMSCRIPTEN__
     return Window::get()->monitor->getContentScale(data);
@@ -20,7 +20,7 @@ double UImGui::Monitor::getContentScale() noexcept
 #endif
 }
 
-UImGui::String UImGui::Monitor::getName() noexcept
+UImGui::String UImGui::Monitor::getName() const noexcept
 {
 #ifndef __EMSCRIPTEN__
     return Window::get()->monitor->getName(data);
@@ -29,7 +29,7 @@ UImGui::String UImGui::Monitor::getName() noexcept
 #endif
 }
 
-UImGui::FVector2 UImGui::Monitor::getSize() noexcept
+UImGui::FVector2 UImGui::Monitor::getSize() const noexcept
 {
 #ifndef __EMSCRIPTEN__
     return Window::get()->monitor->getSize(data);
@@ -38,7 +38,7 @@ UImGui::FVector2 UImGui::Monitor::getSize() noexcept
 #endif
 }
 
-float UImGui::Monitor::getPixelDensity() noexcept
+float UImGui::Monitor::getPixelDensity() const noexcept
 {
 #ifndef __EMSCRIPTEN__
     return Window::get()->monitor->getPixelDensity(data);
@@ -47,12 +47,30 @@ float UImGui::Monitor::getPixelDensity() noexcept
 #endif
 }
 
-void* UImGui::Monitor::getPlatformHandle() noexcept
+void* UImGui::Monitor::getPlatformHandle() const noexcept
 {
 #ifndef __EMSCRIPTEN__
     return Window::get()->monitor->getPlatformHandle(data);
 #else
     return nullptr;
+#endif
+}
+
+UImGui::TVector<UImGui::VideoMode> UImGui::Monitor::getVideoModes() const noexcept
+{
+#ifndef __EMSCRIPTEN__
+    return Window::get()->monitor->getVideoModes(data);
+#else
+    return {};
+#endif
+}
+
+UImGui::VideoMode UImGui::Monitor::getCurrentVideoMode() const noexcept
+{
+#ifndef __EMSCRIPTEN__
+    return Window::get()->monitor->getCurrentVideoMode(data);
+#else
+    return VideoMode{ 0, 0, 0 };
 #endif
 }
 

@@ -27,6 +27,36 @@ UImGui::FVector2 UImGui::GenericWindow::getScroll() noexcept
     return ret;
 }
 
+// Indexed by WindowFullscreenMode
+static constexpr const char* fullscreenModeNames[UIMGUI_WINDOW_FULLSCREEN_MODE_COUNT] = { "windowed", "borderless", "exclusive" };
+
+UImGui::FString& UImGui::GenericWindow::getWindowMonitorSetting() noexcept
+{
+    return windowData.monitorName;
+}
+
+UImGui::VideoMode& UImGui::GenericWindow::getWindowVideoModeSetting() noexcept
+{
+    return windowData.videoMode;
+}
+
+UImGui::Monitor UImGui::GenericWindow::getWindowMonitorFromSetting() noexcept
+{
+#ifndef __EMSCRIPTEN__
+    if (!windowData.monitorName.empty())
+    {
+        for (const auto& m : getMonitors())
+        {
+            const String name = m.getName();
+            if (name != nullptr && windowData.monitorName == name)
+                return m;
+        }
+        Logger::log("Couldn't find the monitor named in Window.yaml, using the primary monitor instead. Monitor: ", ULOG_LOG_TYPE_WARNING, windowData.monitorName);
+    }
+#endif
+    return getPrimaryMonitor();
+}
+
 #define SAVE_CONFIG_YAML_BASIC(x, y) root[#x].save(windowData.y)
 
 void UImGui::GenericWindow::saveSettings(bool bSaveKeybinds) noexcept
@@ -44,12 +74,33 @@ void UImGui::GenericWindow::saveSettings(bool bSaveKeybinds) noexcept
         SAVE_CONFIG_YAML_BASIC(save-layout, bSaveLayout);
         SAVE_CONFIG_YAML_BASIC(icon, iconLocation);
 
-        // Since we multiply by content scale when creating the window...
-        const auto contentScale = getWindowContentScale();
-        root["width"].save(windowSizeS.x / contentScale.x);
-        root["height"].save(windowSizeS.y / contentScale.y);
+        // A fullscreen window's size is the monitor's, so the one it goes back to is saved instead
+        if (getWindowFullscreen() != UIMGUI_WINDOW_FULLSCREEN_MODE_WINDOWED)
+        {
+            const auto restoredSize = getWindowRestoredSize();
+            root["width"].save(restoredSize.x);
+            root["height"].save(restoredSize.y);
+        }
+        else
+        {
+            // Since we multiply by content scale when creating the window...
+            const auto contentScale = getWindowContentScale();
+            root["width"].save(windowSizeS.x / contentScale.x);
+            root["height"].save(windowSizeS.y / contentScale.y);
+        }
 
-        SAVE_CONFIG_YAML_BASIC(fullscreen, fullscreen);
+        if (windowData.fullscreen >= 0 && windowData.fullscreen < UIMGUI_WINDOW_FULLSCREEN_MODE_COUNT)
+            root["fullscreen"].save(fullscreenModeNames[windowData.fullscreen]);
+        else
+            root["fullscreen"].save(fullscreenModeNames[UIMGUI_WINDOW_FULLSCREEN_MODE_WINDOWED]);
+        SAVE_CONFIG_YAML_BASIC(monitor, monitorName);
+        {
+            auto videoMode = root["video-mode"];
+            videoMode.set_seq(ryml::FLOW_SL);
+            videoMode.append_child().save(windowData.videoMode.width);
+            videoMode.append_child().save(windowData.videoMode.height);
+            videoMode.append_child().save(windowData.videoMode.refreshRate);
+        }
         SAVE_CONFIG_YAML_BASIC(window-name, name);
         SAVE_CONFIG_YAML_BASIC(resizeable, bResizeable);
         SAVE_CONFIG_YAML_BASIC(transparent-surface, bSurfaceTransparent);
@@ -169,7 +220,35 @@ void UImGui::GenericWindow::openConfig() noexcept
     OPEN_CONFIG_GET_YAML_BASIC(layout-location, layoutLocation);
     OPEN_CONFIG_GET_YAML_BASIC(load-layout, bLoadLayout);
     OPEN_CONFIG_GET_YAML_BASIC(save-layout, bSaveLayout);
-    OPEN_CONFIG_GET_YAML_BASIC(fullscreen, fullscreen);
+    OPEN_CONFIG_GET_YAML_BASIC(monitor, monitorName);
+    {
+        const auto mode = root.find_child("fullscreen");
+        if (keyValid(mode) && mode.has_val())
+        {
+            const auto value = mode.val();
+            bool bFound = false;
+            for (int i = 0; i < UIMGUI_WINDOW_FULLSCREEN_MODE_COUNT; i++)
+            {
+                if (value == ryml::to_csubstr(fullscreenModeNames[i]))
+                {
+                    windowData.fullscreen = CAST(WindowFullscreenMode, i);
+                    bFound = true;
+                    break;
+                }
+            }
+
+            if (!bFound)
+                Logger::log("Unknown fullscreen value in Window.yaml, expected windowed, borderless or exclusive. Value: ", ULOG_LOG_TYPE_WARNING, FString(value.data(), value.size()));
+        }
+
+        const auto videoMode = root.find_child("video-mode");
+        if (keyValid(videoMode) && videoMode.is_seq() && videoMode.num_children() == 3)
+        {
+            videoMode.child(0).load(&windowData.videoMode.width);
+            videoMode.child(1).load(&windowData.videoMode.height);
+            videoMode.child(2).load(&windowData.videoMode.refreshRate);
+        }
+    }
     OPEN_CONFIG_GET_YAML_BASIC(window-name, name);
     OPEN_CONFIG_GET_YAML_BASIC(resizeable, bResizeable);
     OPEN_CONFIG_GET_YAML_BASIC(transparent-surface, bSurfaceTransparent);

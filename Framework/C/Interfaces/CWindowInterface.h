@@ -72,11 +72,27 @@ extern "C"
     UIMGUI_PUBLIC_API UImGui_FVector2* UImGui_Window_getWindowSizeSetting();
 
     // Event Safety - begin, style, post-begin
-    UIMGUI_PUBLIC_API bool UImGui_Window_getWindowFullscreen();
+    UIMGUI_PUBLIC_API UImGui_WindowFullscreenMode UImGui_Window_getWindowFullscreen();
     // Event Safety - begin, style, post-begin
-    UIMGUI_PUBLIC_API bool* UImGui_Window_getWindowFullscreenSetting();
+    UIMGUI_PUBLIC_API UImGui_WindowFullscreenMode* UImGui_Window_getWindowFullscreenSetting();
     // Event Safety - begin, style, post-begin
-    UIMGUI_PUBLIC_API void UImGui_Window_setWindowFullscreen(bool bFullscreen);
+    // Switches the live window between windowed, borderless and exclusive fullscreen. Doesn't change the settings.
+    // A NULL monitor means the primary monitor for fullscreen, and leaves a windowed window where it is. A zeroed video
+    // mode, or one the monitor doesn't support, means the monitor's current mode; it is only used by exclusive fullscreen
+    UIMGUI_PUBLIC_API void UImGui_Window_setWindowFullscreen(UImGui_WindowFullscreenMode mode, UImGui_MonitorData* monitor, UImGui_VideoMode videoMode);
+    // Event Safety - begin, style, post-begin
+    // The name of the monitor to start on. An empty string means the primary monitor
+    UIMGUI_PUBLIC_API UImGui_String UImGui_Window_getWindowMonitorSetting();
+    // Event Safety - begin, style, post-begin
+    UIMGUI_PUBLIC_API void UImGui_Window_setWindowMonitorSetting(UImGui_String name);
+    // Event Safety - begin, style, post-begin
+    UIMGUI_PUBLIC_API UImGui_VideoMode* UImGui_Window_getWindowVideoModeSetting();
+    // Event Safety - begin, style, post-begin
+    UIMGUI_PUBLIC_API UImGui_MonitorData UImGui_Window_getWindowMonitorFromSetting();
+    // Event Safety - begin, style, post-begin
+    // The size in screen coordinates the window goes back to when it leaves fullscreen, or its current size when it is
+    // windowed already
+    UIMGUI_PUBLIC_API UImGui_FVector2 UImGui_Window_getWindowRestoredSize();
 
     // Event Safety - begin, style, post-begin
     UIMGUI_PUBLIC_API void UImGui_Window_saveSettings(bool bSaveKeybinds);

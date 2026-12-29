@@ -35,13 +35,44 @@ void UImGui::WindowGLFW::createWindow() noexcept
     RendererUtils::getRenderer()->setupWindowIntegration();
     configureDefaultHints();
 
+    // The windowed size from the config, which is what leaving fullscreen goes back to, whatever mode the window
+    // starts in
+    windowedRect[2] = CAST(int, windowSizeS.x);
+    windowedRect[3] = CAST(int, windowSizeS.y);
+
+    int width = windowedRect[2];
+    int height = windowedRect[3];
     GLFWmonitor* monitor = nullptr;
 #ifndef __EMSCRIPTEN__
-    if (windowData.fullscreen)
-        monitor = glfwGetPrimaryMonitor();
+    // Created straight into exclusive fullscreen, so the monitor only changes modes once. Borderless and windowed
+    // windows are created windowed and placed below
+    auto startMonitor = getWindowMonitorFromSetting();
+    if (windowData.fullscreen == UIMGUI_WINDOW_FULLSCREEN_MODE_EXCLUSIVE)
+    {
+        monitor = reinterpret_cast<GLFWmonitor*>(startMonitor.get().id);
+        if (monitor != nullptr)
+        {
+            const auto current = startMonitor.getCurrentVideoMode();
+            width = current.width;
+            height = current.height;
+            int refreshRate = current.refreshRate;
+
+            for (const auto& mode : startMonitor.getVideoModes())
+            {
+                if (mode.width == windowData.videoMode.width && mode.height == windowData.videoMode.height &&
+                    (windowData.videoMode.refreshRate <= 0 || mode.refreshRate == windowData.videoMode.refreshRate))
+                {
+                    width = mode.width;
+                    height = mode.height;
+                    refreshRate = mode.refreshRate;
+                }
+            }
+            glfwWindowHint(GLFW_REFRESH_RATE, refreshRate > 0 ? refreshRate : GLFW_DONT_CARE);
+        }
+    }
 #endif
 
-    window = glfwCreateWindow(static_cast<int>(windowSizeS.x), static_cast<int>(windowSizeS.y), windowData.name.c_str(), monitor, nullptr);
+    window = glfwCreateWindow(width, height, windowData.name.c_str(), monitor, nullptr);
     if (!window)
     {
         // See the glfwInit failure above - continuing without a window is a guaranteed segfault further down
@@ -58,6 +89,21 @@ void UImGui::WindowGLFW::createWindow() noexcept
 
     Logger::log("Window was created successfully", ULOG_LOG_TYPE_SUCCESS);
 
+#ifndef __EMSCRIPTEN__
+    if (monitor != nullptr)
+        currentFullscreenMode = UIMGUI_WINDOW_FULLSCREEN_MODE_EXCLUSIVE;
+    else if (windowData.fullscreen == UIMGUI_WINDOW_FULLSCREEN_MODE_BORDERLESS)
+    {
+        // Through windowed mode on the right monitor first, so that leaving borderless later has somewhere to go back to
+        setWindowFullscreen(UIMGUI_WINDOW_FULLSCREEN_MODE_WINDOWED, startMonitor, windowData.videoMode);
+        setWindowFullscreen(UIMGUI_WINDOW_FULLSCREEN_MODE_BORDERLESS, startMonitor, windowData.videoMode);
+    }
+    else if (!windowData.monitorName.empty())
+        setWindowFullscreen(UIMGUI_WINDOW_FULLSCREEN_MODE_WINDOWED, startMonitor, windowData.videoMode);
+    // Hints stick around for every window created after this one, dear imgui's secondary viewports included
+    glfwWindowHint(GLFW_REFRESH_RATE, GLFW_DONT_CARE);
+#endif
+
     // Set framebuffer size
     int tempx = CAST(int, windowSizeS.x);
     int tempy = CAST(int, windowSizeS.y);
@@ -66,6 +112,16 @@ void UImGui::WindowGLFW::createWindow() noexcept
 
     windowSizeS.x = CAST(float, tempx);
     windowSizeS.y = CAST(float, tempy);
+
+    // The callbacks keep these up to date from here on, but only from the first move or resize. Until then they would
+    // read as zero
+    glfwGetWindowSize(window, &tempx, &tempy);
+    windowSizeInScreenCoords = { CAST(float, tempx), CAST(float, tempy) };
+#ifndef __EMSCRIPTEN__
+    glfwGetWindowPos(window, &tempx, &tempy);
+    windowCurrentPos = { CAST(float, tempx), CAST(float, tempy) };
+    windowLastPos = windowCurrentPos;
+#endif
 
     RendererUtils::getRenderer()->setupPostWindowCreation();
 

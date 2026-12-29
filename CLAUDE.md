@@ -195,7 +195,7 @@ Runtime module settings live in `Config/Core/Modules.yaml`. The `UImGui::Modules
 ### Configuration Files
 All runtime configuration is YAML, located in `Config/Core/`:
 
-- **`Window.yaml`** – Window size, name, icon, fullscreen, decoration, layout file, transparency, resizable, focus, hidden, maximised
+- **`Window.yaml`** – Window size, name, icon, fullscreen (`fullscreen: windowed|borderless|exclusive`), `monitor` by name, exclusive `video-mode: [w, h, hz]`, decoration, layout file, transparency, resizable, focus, hidden, maximised
 - **`Renderer.yaml`** – Backend (`opengl`/`vulkan`/`webgpu`/`custom`), v-sync, MSAA, power saving, idle frame rate, emscripten canvas selector
 - **`Modules.yaml`** – Module-specific runtime settings (undo max transactions, theme location, etc.)
 - **`Keybindings.yaml`** – Input key bindings

@@ -40,19 +40,39 @@ UImGui::FVector2& UImGui::Window::getWindowSizeSetting() noexcept
     return window(getWindowSizeSetting());
 }
 
-bool UImGui::Window::getWindowFullscreen() noexcept
+UImGui::WindowFullscreenMode UImGui::Window::getWindowFullscreen() noexcept
 {
     return window(getWindowFullscreen());
 }
 
-bool& UImGui::Window::getWindowFullscreenSetting() noexcept
+UImGui::WindowFullscreenMode& UImGui::Window::getWindowFullscreenSetting() noexcept
 {
     return window(getWindowFullscreenSetting());
 }
 
-void UImGui::Window::setWindowFullscreen(const bool bFullscreen) noexcept
+void UImGui::Window::setWindowFullscreen(const WindowFullscreenMode mode, const Monitor monitor, const VideoMode videoMode) noexcept
 {
-    window(setWindowFullscreen(bFullscreen));
+    window(setWindowFullscreen(mode, monitor, videoMode));
+}
+
+UImGui::FString& UImGui::Window::getWindowMonitorSetting() noexcept
+{
+    return window(getWindowMonitorSetting());
+}
+
+UImGui::VideoMode& UImGui::Window::getWindowVideoModeSetting() noexcept
+{
+    return window(getWindowVideoModeSetting());
+}
+
+UImGui::Monitor UImGui::Window::getWindowMonitorFromSetting() noexcept
+{
+    return window(getWindowMonitorFromSetting());
+}
+
+UImGui::FVector2 UImGui::Window::getWindowRestoredSize() noexcept
+{
+    return window(getWindowRestoredSize());
 }
 
 void UImGui::Window::saveSettings(const bool bSaveKeybinds) noexcept

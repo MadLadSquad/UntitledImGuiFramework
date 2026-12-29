@@ -31,6 +31,7 @@ namespace UImGui
 
         TVector<FString> keyStrings;
         TVector<UImGui_MonitorData> monitors;
+        TVector<UImGui_VideoMode> videoModes;
         // TList, not TVector: Texture is non-copyable and non-movable(it owns GPU state and an internal dispatch table
         // pointing at its own members), and a list never relocates its elements. That also makes the UImGui_CTexture*
         // handles handed out to C callers stable - with a vector, every texture created after one was handed out could

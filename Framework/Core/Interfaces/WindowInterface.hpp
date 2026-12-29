@@ -67,11 +67,32 @@ namespace UImGui
         static FVector2& getWindowSizeSetting() noexcept;
 
         // Event Safety - begin, style, post-begin
-        static bool getWindowFullscreen() noexcept;
+        // The fullscreen mode the live window is in
+        static WindowFullscreenMode getWindowFullscreen() noexcept;
         // Event Safety - begin, style, post-begin
-        static bool& getWindowFullscreenSetting() noexcept;
+        // The fullscreen mode to start in, saved as fullscreen in Window.yaml
+        static WindowFullscreenMode& getWindowFullscreenSetting() noexcept;
         // Event Safety - begin, style, post-begin
-        static void setWindowFullscreen(bool bFullscreen) noexcept;
+        // Switches the live window between windowed, borderless and exclusive fullscreen. Doesn't change the settings.
+        // - monitor - the monitor to go fullscreen on, or to move a windowed window to. A default-constructed Monitor
+        //   means the primary monitor for fullscreen, and leaves a windowed window where it is
+        // - videoMode - only used by exclusive fullscreen. Zeroes, or a mode the monitor doesn't support, mean the
+        //   monitor's current mode
+        static void setWindowFullscreen(WindowFullscreenMode mode, Monitor monitor = {}, VideoMode videoMode = { 0, 0, 0 }) noexcept;
+        // Event Safety - begin, style, post-begin
+        // The name of the monitor to start on, saved as monitor in Window.yaml. Empty means the primary monitor
+        static FString& getWindowMonitorSetting() noexcept;
+        // Event Safety - begin, style, post-begin
+        // The video mode exclusive fullscreen starts in, saved as video-mode in Window.yaml. Zeroes mean the monitor's
+        // current mode
+        static VideoMode& getWindowVideoModeSetting() noexcept;
+        // Event Safety - begin, style, post-begin
+        // The monitor getWindowMonitorSetting() names, or the primary monitor when none is called that
+        static Monitor getWindowMonitorFromSetting() noexcept;
+        // Event Safety - begin, style, post-begin
+        // The size in screen coordinates the window goes back to when it leaves fullscreen, or its current size when it
+        // is windowed already
+        static FVector2 getWindowRestoredSize() noexcept;
 
         // Event Safety - begin, style, post-begin
         static void saveSettings(bool bSaveKeybinds) noexcept;

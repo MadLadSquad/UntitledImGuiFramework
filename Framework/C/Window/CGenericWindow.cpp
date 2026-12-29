@@ -228,19 +228,25 @@ public:
         return *reinterpret_cast<UImGui::FVector2*>(initInfo->getWindowSizeSetting(initInfo));
     }
 
-    bool getWindowFullscreen() noexcept override
+    UImGui::WindowFullscreenMode getWindowFullscreen() noexcept override
     {
         return initInfo->getWindowFullscreen(initInfo);
     }
 
-    bool& getWindowFullscreenSetting() noexcept override
+    UImGui::WindowFullscreenMode& getWindowFullscreenSetting() noexcept override
     {
         return *initInfo->getWindowFullscreenSetting(initInfo);
     }
 
-    void setWindowFullscreen(const bool bFullscreen) noexcept override
+    void setWindowFullscreen(const UImGui::WindowFullscreenMode mode, UImGui::Monitor monitor, const UImGui::VideoMode videoMode) noexcept override
     {
-        initInfo->setWindowFullscreen(initInfo, bFullscreen);
+        auto& data = monitor.get();
+        initInfo->setWindowFullscreen(initInfo, mode, data.id != 0 ? &data : nullptr, videoMode);
+    }
+
+    UImGui::FVector2 getWindowRestoredSize() noexcept override
+    {
+        return initInfo->getWindowRestoredSize(initInfo);
     }
 
     float getAspectRatio() noexcept override

@@ -19,6 +19,9 @@ namespace UImGui
         float getPixelDensity(MonitorData& data) noexcept override;
 
         void* getPlatformHandle(MonitorData& data) noexcept override;
+
+        TVector<VideoMode> getVideoModes(MonitorData& data) noexcept override;
+        VideoMode getCurrentVideoMode(MonitorData& data) noexcept override;
     };
 
     class UIMGUI_PUBLIC_API WindowGLFW final : public GenericWindow
@@ -103,9 +106,10 @@ namespace UImGui
         FVector2 getWindowSize() noexcept override;
         FVector2& getWindowSizeSetting() noexcept override;
 
-        bool getWindowFullscreen() noexcept override;
-        bool& getWindowFullscreenSetting() noexcept override;
-        void setWindowFullscreen(bool bFullscreen) noexcept override;
+        WindowFullscreenMode getWindowFullscreen() noexcept override;
+        WindowFullscreenMode& getWindowFullscreenSetting() noexcept override;
+        void setWindowFullscreen(WindowFullscreenMode mode, Monitor monitor, VideoMode videoMode) noexcept override;
+        FVector2 getWindowRestoredSize() noexcept override;
 
         void saveSettings(bool bSaveKeybinds) noexcept override;
         void refreshSettings() noexcept override;
@@ -203,8 +207,12 @@ namespace UImGui
         bool bScrollEventReceived = false;
 
         // Windowed position and size in screen coordinates, remembered while the window is fullscreen so
-        // setWindowFullscreen(false) can put it back. Zero width means "nothing saved yet".
+        // leaving fullscreen can put it back. Zero width means "nothing saved yet".
         int windowedRect[4] = { 0, 0, 0, 0 };
+        // Whether the window had decorations before it went fullscreen. Borderless fullscreen takes them away
+        bool bWindowedDecorated = true;
+        // Tracked rather than queried, since a borderless window is to GLFW an ordinary undecorated one
+        WindowFullscreenMode currentFullscreenMode = UIMGUI_WINDOW_FULLSCREEN_MODE_WINDOWED;
 
         MonitorGLFW monitorGLFW{};
 

@@ -94,9 +94,13 @@ extern "C"
         UImGui_FVector2(*getWindowSize)(struct UImGui_CGenericWindowInitInfo*);
         UImGui_FVector2*(*getWindowSizeSetting)(struct UImGui_CGenericWindowInitInfo*);
 
-        bool(*getWindowFullscreen)(struct UImGui_CGenericWindowInitInfo*);
-        bool*(*getWindowFullscreenSetting)(struct UImGui_CGenericWindowInitInfo*);
-        void(*setWindowFullscreen)(struct UImGui_CGenericWindowInitInfo*, bool);
+        UImGui_WindowFullscreenMode(*getWindowFullscreen)(struct UImGui_CGenericWindowInitInfo*);
+        UImGui_WindowFullscreenMode*(*getWindowFullscreenSetting)(struct UImGui_CGenericWindowInitInfo*);
+        // The monitor is NULL when the caller didn't pick one
+        void(*setWindowFullscreen)(struct UImGui_CGenericWindowInitInfo*, UImGui_WindowFullscreenMode, UImGui_MonitorData*, UImGui_VideoMode);
+        // The size in screen coordinates the window goes back to when it leaves fullscreen, or its current size when it
+        // is windowed already
+        UImGui_FVector2(*getWindowRestoredSize)(struct UImGui_CGenericWindowInitInfo*);
 
         void(*saveSettings)(struct UImGui_CGenericWindowInitInfo*, bool);
         void(*openConfig)(struct UImGui_CGenericWindowInitInfo*);
