@@ -3001,9 +3001,9 @@ CIMGUI_API bool cimgui::ImGuiTextFilter_PassFilter(const cimgui::ImGuiTextFilter
     return reinterpret_cast<const ::ImGuiTextFilter*>(self)->PassFilter(text, text_end);
 }
 
-CIMGUI_API void cimgui::ImGuiTextFilter_Build(cimgui::ImGuiTextFilter* self)
+CIMGUI_API void cimgui::ImGuiTextFilter_SetFilter(cimgui::ImGuiTextFilter* self, const char* filter)
 {
-    reinterpret_cast<::ImGuiTextFilter*>(self)->Build();
+    reinterpret_cast<::ImGuiTextFilter*>(self)->SetFilter(filter);
 }
 
 CIMGUI_API void cimgui::ImGuiTextFilter_Clear(cimgui::ImGuiTextFilter* self)
@@ -3014,6 +3014,11 @@ CIMGUI_API void cimgui::ImGuiTextFilter_Clear(cimgui::ImGuiTextFilter* self)
 CIMGUI_API bool cimgui::ImGuiTextFilter_IsActive(const cimgui::ImGuiTextFilter* self)
 {
     return reinterpret_cast<const ::ImGuiTextFilter*>(self)->IsActive();
+}
+
+CIMGUI_API void cimgui::ImGuiTextFilter_Build(cimgui::ImGuiTextFilter* self)
+{
+    reinterpret_cast<::ImGuiTextFilter*>(self)->Build();
 }
 
 CIMGUI_API bool cimgui::ImGuiTextFilter_Draw(cimgui::ImGuiTextFilter* self, const char* label)

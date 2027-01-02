@@ -47,7 +47,7 @@
 #define IMGUI_VERSION       "1.93.2 WIP"
 #endif // #ifndef DEAR_BINDINGS_INTERNAL_GLUE_CODE
 #ifndef DEAR_BINDINGS_INTERNAL_GLUE_CODE
-#define IMGUI_VERSION_NUM   19312
+#define IMGUI_VERSION_NUM   19313
 #endif // #ifndef DEAR_BINDINGS_INTERNAL_GLUE_CODE
 #define IMGUI_HAS_TABLE              // Added BeginTable() - from IMGUI_VERSION_NUM >= 18000
 #define IMGUI_HAS_TEXTURES           // Added ImGuiBackendFlags_RendererHasTextures - from IMGUI_VERSION_NUM >= 19198
@@ -1756,13 +1756,13 @@ enum                                                                    // Forwa
 // Read details about the 1.87+ transition : https://github.com/ocornut/imgui/issues/4921
 // Note that "Keys" related to physical keys and are not the same concept as input "Characters", the latter are submitted via io.AddInputCharacter().
 // The keyboard key enum values are named after the keys on a standard US keyboard, and on other keyboard types the keys reported may not match the keycaps.
-enum                                                   // Forward declared enum type ImGuiKey
+enum                                    // Forward declared enum type ImGuiKey
 {
     // Keyboard
     ImGuiKey_None                = 0,
-    ImGuiKey_NamedKey_BEGIN      = 512,                    // First valid key value (other than 0)
+    ImGuiKey_NamedKey_BEGIN      = 512,     // First valid key value (other than 0)
 
-    ImGuiKey_Tab                 = 512,                    // == ImGuiKey_NamedKey_BEGIN
+    ImGuiKey_Tab                 = 512,     // == ImGuiKey_NamedKey_BEGIN
     ImGuiKey_LeftArrow,
     ImGuiKey_RightArrow,
     ImGuiKey_UpArrow,
@@ -1780,7 +1780,7 @@ enum                                                   // Forward declared enum 
     ImGuiKey_LeftCtrl,
     ImGuiKey_LeftShift,
     ImGuiKey_LeftAlt,
-    ImGuiKey_LeftSuper,                                    // Also see ImGuiMod_Ctrl, ImGuiMod_Shift, ImGuiMod_Alt, ImGuiMod_Super below!
+    ImGuiKey_LeftSuper,                     // Also see ImGuiMod_Ctrl, ImGuiMod_Shift, ImGuiMod_Alt, ImGuiMod_Super below!
     ImGuiKey_RightCtrl,
     ImGuiKey_RightShift,
     ImGuiKey_RightAlt,
@@ -1846,17 +1846,17 @@ enum                                                   // Forward declared enum 
     ImGuiKey_F22,
     ImGuiKey_F23,
     ImGuiKey_F24,
-    ImGuiKey_Apostrophe,                                   // '
-    ImGuiKey_Comma,                                        // ,
-    ImGuiKey_Minus,                                        // -
-    ImGuiKey_Period,                                       // .
-    ImGuiKey_Slash,                                        // /
-    ImGuiKey_Semicolon,                                    // ;
-    ImGuiKey_Equal,                                        // =
-    ImGuiKey_LeftBracket,                                  // [
-    ImGuiKey_Backslash,                                    // \ (this text inhibit multiline comment caused by backslash)
-    ImGuiKey_RightBracket,                                 // ]
-    ImGuiKey_GraveAccent,                                  // `
+    ImGuiKey_Apostrophe,                    // '
+    ImGuiKey_Comma,                         // ,
+    ImGuiKey_Minus,                         // -
+    ImGuiKey_Period,                        // .
+    ImGuiKey_Slash,                         // /
+    ImGuiKey_Semicolon,                     // ;
+    ImGuiKey_Equal,                         // =
+    ImGuiKey_LeftBracket,                   // [
+    ImGuiKey_Backslash,                     // \ (this text inhibit multiline comment caused by backslash)
+    ImGuiKey_RightBracket,                  // ]
+    ImGuiKey_GraveAccent,                   // `
     ImGuiKey_CapsLock,
     ImGuiKey_ScrollLock,
     ImGuiKey_NumLock,
@@ -1879,38 +1879,38 @@ enum                                                   // Forward declared enum 
     ImGuiKey_KeypadAdd,
     ImGuiKey_KeypadEnter,
     ImGuiKey_KeypadEqual,
-    ImGuiKey_AppBack,                                      // Available on some keyboard/mouses. Often referred as "Browser Back"
+    ImGuiKey_AppBack,                       // Available on some keyboard/mouses. Often referred as "Browser Back"
     ImGuiKey_AppForward,
-    ImGuiKey_Oem102,                                       // Non-US backslash.
+    ImGuiKey_Oem102,                        // Non-US backslash.
 
     // Gamepad
     // (analog values are 0.0f to 1.0f)
     // (download controller mapping PNG/PSD at http://dearimgui.com/controls_sheets)
     //                              // XBOX        | SWITCH  | PLAYSTA. | -> ACTION
-    ImGuiKey_GamepadStart,                                 // Menu        | +       | Options  |
-    ImGuiKey_GamepadBack,                                  // View        | -       | Share    |
-    ImGuiKey_GamepadFaceLeft,                              // X           | Y       | Square   | Toggle Menu. Hold for Windowing mode (Focus/Move/Resize windows)
-    ImGuiKey_GamepadFaceRight,                             // B           | A       | Circle   | Cancel / Close / Exit
-    ImGuiKey_GamepadFaceUp,                                // Y           | X       | Triangle | Open Context Menu
-    ImGuiKey_GamepadFaceDown,                              // A           | B       | Cross    | Activate / Open / Toggle. Hold for 0.60f to Activate in Text Input mode (e.g. wired to an on-screen keyboard).
-    ImGuiKey_GamepadDpadLeft,                              // D-pad Left  | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
-    ImGuiKey_GamepadDpadRight,                             // D-pad Right | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
-    ImGuiKey_GamepadDpadUp,                                // D-pad Up    | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
-    ImGuiKey_GamepadDpadDown,                              // D-pad Down  | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
-    ImGuiKey_GamepadL1,                                    // L Bumper    | L       | L1       | Tweak Slower / Focus Previous (in Windowing mode)
-    ImGuiKey_GamepadR1,                                    // R Bumper    | R       | R1       | Tweak Faster / Focus Next (in Windowing mode)
-    ImGuiKey_GamepadL2,                                    // L Trigger   | ZL      | L2       | [Analog]
-    ImGuiKey_GamepadR2,                                    // R Trigger   | ZR      | R2       | [Analog]
-    ImGuiKey_GamepadL3,                                    // L Stick     | L3      | L3       |
-    ImGuiKey_GamepadR3,                                    // R Stick     | R3      | R3       |
-    ImGuiKey_GamepadLStickLeft,                            //             |         |          | [Analog] Move Window (in Windowing mode)
-    ImGuiKey_GamepadLStickRight,                           //             |         |          | [Analog] Move Window (in Windowing mode)
-    ImGuiKey_GamepadLStickUp,                              //             |         |          | [Analog] Move Window (in Windowing mode)
-    ImGuiKey_GamepadLStickDown,                            //             |         |          | [Analog] Move Window (in Windowing mode)
-    ImGuiKey_GamepadRStickLeft,                            //             |         |          | [Analog]
-    ImGuiKey_GamepadRStickRight,                           //             |         |          | [Analog]
-    ImGuiKey_GamepadRStickUp,                              //             |         |          | [Analog]
-    ImGuiKey_GamepadRStickDown,                            //             |         |          | [Analog]
+    ImGuiKey_GamepadStart,                  // Menu        | +       | Options  |
+    ImGuiKey_GamepadBack,                   // View        | -       | Share    |
+    ImGuiKey_GamepadFaceLeft,               // X           | Y       | Square   | Toggle Menu. Hold for Windowing mode (Focus/Move/Resize windows)
+    ImGuiKey_GamepadFaceRight,              // B           | A       | Circle   | Cancel / Close / Exit
+    ImGuiKey_GamepadFaceUp,                 // Y           | X       | Triangle | Open Context Menu
+    ImGuiKey_GamepadFaceDown,               // A           | B       | Cross    | Activate / Open / Toggle. Hold for 0.60f to Activate in Text Input mode (e.g. wired to an on-screen keyboard).
+    ImGuiKey_GamepadDpadLeft,               // D-pad Left  | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
+    ImGuiKey_GamepadDpadRight,              // D-pad Right | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
+    ImGuiKey_GamepadDpadUp,                 // D-pad Up    | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
+    ImGuiKey_GamepadDpadDown,               // D-pad Down  | "       | "        | Move / Tweak / Resize Window (in Windowing mode)
+    ImGuiKey_GamepadL1,                     // L Bumper    | L       | L1       | Tweak Slower / Focus Previous (in Windowing mode)
+    ImGuiKey_GamepadR1,                     // R Bumper    | R       | R1       | Tweak Faster / Focus Next (in Windowing mode)
+    ImGuiKey_GamepadL2,                     // L Trigger   | ZL      | L2       | [Analog]
+    ImGuiKey_GamepadR2,                     // R Trigger   | ZR      | R2       | [Analog]
+    ImGuiKey_GamepadL3,                     // L Stick     | L3      | L3       |
+    ImGuiKey_GamepadR3,                     // R Stick     | R3      | R3       |
+    ImGuiKey_GamepadLStickLeft,             //             |         |          | [Analog] Move Window (in Windowing mode)
+    ImGuiKey_GamepadLStickRight,            //             |         |          | [Analog] Move Window (in Windowing mode)
+    ImGuiKey_GamepadLStickUp,               //             |         |          | [Analog] Move Window (in Windowing mode)
+    ImGuiKey_GamepadLStickDown,             //             |         |          | [Analog] Move Window (in Windowing mode)
+    ImGuiKey_GamepadRStickLeft,             //             |         |          | [Analog]
+    ImGuiKey_GamepadRStickRight,            //             |         |          | [Analog]
+    ImGuiKey_GamepadRStickUp,               //             |         |          | [Analog]
+    ImGuiKey_GamepadRStickDown,             //             |         |          | [Analog]
 
     // Aliases: Mouse Buttons (auto-submitted from AddMouseButtonEvent() calls)
     // - This is mirroring the data also written to io.MouseDown[], io.MouseWheel, in a format allowing them to be accessed via standard key API.
@@ -1943,18 +1943,11 @@ enum                                                   // Forward declared enum 
     //   backends tend to interfere and break that equivalence. The safer decision is to relay that ambiguity down to the end-user...
     // - On macOS, we swap Cmd(Super) and Ctrl keys at the time of the io.AddKeyEvent() call.
     ImGuiMod_None                = 0,
-    ImGuiMod_Ctrl                = 1<<12,                  // Ctrl (non-macOS), Cmd (macOS)
-    ImGuiMod_Shift               = 1<<13,                  // Shift
-    ImGuiMod_Alt                 = 1<<14,                  // Option/Menu
-    ImGuiMod_Super               = 1<<15,                  // Windows/Super (non-macOS), Ctrl (macOS)
-    ImGuiMod_Mask_               = 0xF000,                 // 4-bits
-
-#ifndef IMGUI_DISABLE_OBSOLETE_FUNCTIONS
-    ImGuiKey_COUNT               = ImGuiKey_NamedKey_END,  // Obsoleted in 1.91.5 because it was misleading (since named keys don't start at 0 anymore)
-    //ImGuiMod_Shortcut             = ImGuiMod_Ctrl,            // Removed in 1.90.7, you can now simply use ImGuiMod_Ctrl (will auto map to Cmd on Mac)
-    //ImGuiKey_ModCtrl = ImGuiMod_Ctrl, ImGuiKey_ModShift = ImGuiMod_Shift, ImGuiKey_ModAlt = ImGuiMod_Alt, ImGuiKey_ModSuper = ImGuiMod_Super, // Renamed in 1.89
-    //ImGuiKey_KeyPadEnter = ImGuiKey_KeypadEnter,              // Renamed in 1.87
-#endif // #ifndef IMGUI_DISABLE_OBSOLETE_FUNCTIONS
+    ImGuiMod_Ctrl                = 1<<12,   // Ctrl (non-macOS), Cmd (macOS)
+    ImGuiMod_Shift               = 1<<13,   // Shift
+    ImGuiMod_Alt                 = 1<<14,   // Option/Menu
+    ImGuiMod_Super               = 1<<15,   // Windows/Super (non-macOS), Ctrl (macOS)
+    ImGuiMod_Mask_               = 0xF000,  // 4-bits
 };
 
 // Flags for Shortcut(), SetNextItemShortcut(),
@@ -2004,10 +1997,10 @@ typedef enum
     ImGuiConfigFlags_IsSRGB                  = 1<<20,  // Application is SRGB-aware.
     ImGuiConfigFlags_IsTouchScreen           = 1<<21,  // Application is using a touch screen instead of a mouse.
 #ifndef IMGUI_DISABLE_OBSOLETE_FUNCTIONS
-    ImGuiConfigFlags_NavEnableSetMousePos    = 1<<2,   // [moved/renamed in 1.91.4] -> use bool io.ConfigNavMoveSetMousePos
-    ImGuiConfigFlags_NavNoCaptureKeyboard    = 1<<3,   // [moved/renamed in 1.91.4] -> use bool io.ConfigNavCaptureKeyboard
     ImGuiConfigFlags_DpiEnableScaleFonts     = 1<<14,  // [moved/renamed in 1.92.0] -> use bool io.ConfigDpiScaleFonts
     ImGuiConfigFlags_DpiEnableScaleViewports = 1<<15,  // [moved/renamed in 1.92.0] -> use bool io.ConfigDpiScaleViewports
+    //ImGuiConfigFlags_NavEnableSetMousePos = 1 << 2,   // [moved/renamed in 1.91.4] -> use bool io.ConfigNavMoveSetMousePos
+    //ImGuiConfigFlags_NavNoCaptureKeyboard = 1 << 3,   // [moved/renamed in 1.91.4] -> use bool io.ConfigNavCaptureKeyboard (opposite value)
 #endif // #ifndef IMGUI_DISABLE_OBSOLETE_FUNCTIONS
 } ImGuiConfigFlags_;
 
@@ -2033,75 +2026,68 @@ typedef enum
 {
     ImGuiCol_Text,
     ImGuiCol_TextDisabled,
-    ImGuiCol_WindowBg,                                        // Background of normal windows
-    ImGuiCol_ChildBg,                                         // Background of child windows
-    ImGuiCol_PopupBg,                                         // Background of popups, menus, tooltips windows
+    ImGuiCol_WindowBg,                   // Background of normal windows
+    ImGuiCol_ChildBg,                    // Background of child windows
+    ImGuiCol_PopupBg,                    // Background of popups, menus, tooltips windows
     ImGuiCol_Border,
     ImGuiCol_BorderShadow,
-    ImGuiCol_FrameBg,                                         // Background of checkbox, radio button, plot, slider, text input
+    ImGuiCol_FrameBg,                    // Background of checkbox, radio button, plot, slider, text input
     ImGuiCol_FrameBgHovered,
     ImGuiCol_FrameBgActive,
-    ImGuiCol_TitleBg,                                         // Title bar
-    ImGuiCol_TitleBgActive,                                   // Title bar when focused
-    ImGuiCol_TitleBgCollapsed,                                // Title bar when collapsed
+    ImGuiCol_TitleBg,                    // Title bar
+    ImGuiCol_TitleBgActive,              // Title bar when focused
+    ImGuiCol_TitleBgCollapsed,           // Title bar when collapsed
     ImGuiCol_MenuBarBg,
     ImGuiCol_ScrollbarBg,
     ImGuiCol_ScrollbarGrab,
     ImGuiCol_ScrollbarGrabHovered,
     ImGuiCol_ScrollbarGrabActive,
-    ImGuiCol_CheckMark,                                       // Checkbox tick and RadioButton circle
-    ImGuiCol_CheckboxSelectedBg,                              // Checkbox background when Selected, otherwise use FrameBg
+    ImGuiCol_CheckMark,                  // Checkbox tick and RadioButton circle
+    ImGuiCol_CheckboxSelectedBg,         // Checkbox background when Selected, otherwise use FrameBg
     ImGuiCol_SliderGrab,
     ImGuiCol_SliderGrabActive,
     ImGuiCol_Button,
     ImGuiCol_ButtonHovered,
     ImGuiCol_ButtonActive,
-    ImGuiCol_Header,                                          // Header* colors are used for CollapsingHeader, TreeNode, Selectable, MenuItem
+    ImGuiCol_Header,                     // Header* colors are used for CollapsingHeader, TreeNode, Selectable, MenuItem
     ImGuiCol_HeaderHovered,
     ImGuiCol_HeaderActive,
     ImGuiCol_Separator,
     ImGuiCol_SeparatorHovered,
     ImGuiCol_SeparatorActive,
-    ImGuiCol_ResizeGrip,                                      // Resize grip in lower-right and lower-left corners of windows.
+    ImGuiCol_ResizeGrip,                 // Resize grip in lower-right and lower-left corners of windows.
     ImGuiCol_ResizeGripHovered,
     ImGuiCol_ResizeGripActive,
-    ImGuiCol_InputTextCursor,                                 // InputText cursor/caret
-    ImGuiCol_TabHovered,                                      // Tab background, when hovered
-    ImGuiCol_Tab,                                             // Tab background, when tab-bar is focused & tab is unselected
-    ImGuiCol_TabSelected,                                     // Tab background, when tab-bar is focused & tab is selected
-    ImGuiCol_TabSelectedOverline,                             // Tab horizontal overline, when tab-bar is focused & tab is selected
-    ImGuiCol_TabDimmed,                                       // Tab background, when tab-bar is unfocused & tab is unselected
-    ImGuiCol_TabDimmedSelected,                               // Tab background, when tab-bar is unfocused & tab is selected
-    ImGuiCol_TabDimmedSelectedOverline,                       //..horizontal overline, when tab-bar is unfocused & tab is selected
-    ImGuiCol_DockingPreview,                                  // Preview overlay color when about to dock something
-    ImGuiCol_DockingEmptyBg,                                  // Background color for empty node (e.g. CentralNode with no window docked into it)
+    ImGuiCol_InputTextCursor,            // InputText cursor/caret
+    ImGuiCol_TabHovered,                 // Tab background, when hovered
+    ImGuiCol_Tab,                        // Tab background, when tab-bar is focused & tab is unselected
+    ImGuiCol_TabSelected,                // Tab background, when tab-bar is focused & tab is selected
+    ImGuiCol_TabSelectedOverline,        // Tab horizontal overline, when tab-bar is focused & tab is selected
+    ImGuiCol_TabDimmed,                  // Tab background, when tab-bar is unfocused & tab is unselected
+    ImGuiCol_TabDimmedSelected,          // Tab background, when tab-bar is unfocused & tab is selected
+    ImGuiCol_TabDimmedSelectedOverline,  //..horizontal overline, when tab-bar is unfocused & tab is selected
+    ImGuiCol_DockingPreview,             // Preview overlay color when about to dock something
+    ImGuiCol_DockingEmptyBg,             // Background color for empty node (e.g. CentralNode with no window docked into it)
     ImGuiCol_PlotLines,
     ImGuiCol_PlotLinesHovered,
     ImGuiCol_PlotHistogram,
     ImGuiCol_PlotHistogramHovered,
-    ImGuiCol_TableHeaderBg,                                   // Table header background
-    ImGuiCol_TableBorderStrong,                               // Table outer and header borders (prefer using Alpha=1.0 here)
-    ImGuiCol_TableBorderLight,                                // Table inner borders (prefer using Alpha=1.0 here)
-    ImGuiCol_TableRowBg,                                      // Table row background (even rows)
-    ImGuiCol_TableRowBgAlt,                                   // Table row background (odd rows)
-    ImGuiCol_TextLink,                                        // Hyperlink color
-    ImGuiCol_TextSelectedBg,                                  // Selected text inside an InputText
-    ImGuiCol_TreeLines,                                       // Tree node hierarchy outlines when using ImGuiTreeNodeFlags_DrawLines
-    ImGuiCol_DragDropTarget,                                  // Rectangle border highlighting a drop target
-    ImGuiCol_DragDropTargetBg,                                // Rectangle background highlighting a drop target
-    ImGuiCol_UnsavedMarker,                                   // Unsaved Document marker (in window title and tabs)
-    ImGuiCol_NavCursor,                                       // Color of keyboard/gamepad navigation cursor/rectangle, when visible
-    ImGuiCol_NavWindowingHighlight,                           // Highlight window when using Ctrl+Tab
-    ImGuiCol_NavWindowingDimBg,                               // Darken/colorize entire screen behind the Ctrl+Tab window list, when active
-    ImGuiCol_ModalWindowDimBg,                                // Darken/colorize entire screen behind a modal window, when one is active
+    ImGuiCol_TableHeaderBg,              // Table header background
+    ImGuiCol_TableBorderStrong,          // Table outer and header borders (prefer using Alpha=1.0 here)
+    ImGuiCol_TableBorderLight,           // Table inner borders (prefer using Alpha=1.0 here)
+    ImGuiCol_TableRowBg,                 // Table row background (even rows)
+    ImGuiCol_TableRowBgAlt,              // Table row background (odd rows)
+    ImGuiCol_TextLink,                   // Hyperlink color
+    ImGuiCol_TextSelectedBg,             // Selected text inside an InputText
+    ImGuiCol_TreeLines,                  // Tree node hierarchy outlines when using ImGuiTreeNodeFlags_DrawLines
+    ImGuiCol_DragDropTarget,             // Rectangle border highlighting a drop target
+    ImGuiCol_DragDropTargetBg,           // Rectangle background highlighting a drop target
+    ImGuiCol_UnsavedMarker,              // Unsaved Document marker (in window title and tabs)
+    ImGuiCol_NavCursor,                  // Color of keyboard/gamepad navigation cursor/rectangle, when visible
+    ImGuiCol_NavWindowingHighlight,      // Highlight window when using Ctrl+Tab
+    ImGuiCol_NavWindowingDimBg,          // Darken/colorize entire screen behind the Ctrl+Tab window list, when active
+    ImGuiCol_ModalWindowDimBg,           // Darken/colorize entire screen behind a modal window, when one is active
     ImGuiCol_COUNT,
-
-#ifndef IMGUI_DISABLE_OBSOLETE_FUNCTIONS
-    ImGuiCol_NavHighlight              = ImGuiCol_NavCursor,  // [renamed in 1.91.4]
-    //ImGuiCol_TabActive          = ImGuiCol_TabSelected,       // [renamed in 1.90.9]
-    //ImGuiCol_TabUnfocused       = ImGuiCol_TabDimmed,         // [renamed in 1.90.9]
-    //ImGuiCol_TabUnfocusedActive = ImGuiCol_TabDimmedSelected, // [renamed in 1.90.9]
-#endif // #ifndef IMGUI_DISABLE_OBSOLETE_FUNCTIONS
 } ImGuiCol_;
 
 // Enumeration for PushStyleVar() / PopStyleVar() to temporarily modify the ImGuiStyle structure.
@@ -3063,16 +3049,17 @@ struct ImGuiTextFilter_t
     int                          _CountExclude;  // [Internal] >= 0 count of leading exclude
     ImVector_ImGuiTextFilterItem _Items;         // [Internal] Pre-parsed, trimmed, reordered items
 };
-CIMGUI_API bool ImGuiTextFilter_PassFilter(const ImGuiTextFilter* self, const char* text, const char* text_end /* = NULL */);
-CIMGUI_API void ImGuiTextFilter_Build(ImGuiTextFilter* self);                                      // Update internal data when filter changes
-CIMGUI_API void ImGuiTextFilter_Clear(ImGuiTextFilter* self);                                      // Clear filter
-CIMGUI_API bool ImGuiTextFilter_IsActive(const ImGuiTextFilter* self);                             // Useful if you need e.g. an alternative code-path when there are no filters
+CIMGUI_API bool ImGuiTextFilter_PassFilter(const ImGuiTextFilter* self, const char* text, const char* text_end /* = NULL */);  // Test function
+CIMGUI_API void ImGuiTextFilter_SetFilter(ImGuiTextFilter* self, const char* filter);                                          // Set filter string and rebuild. NULL clears the filter.
+CIMGUI_API void ImGuiTextFilter_Clear(ImGuiTextFilter* self);                                                                  // Clear filter.
+CIMGUI_API bool ImGuiTextFilter_IsActive(const ImGuiTextFilter* self);                                                         // Useful if you need e.g. an alternative code-path when there are no filters
+CIMGUI_API void ImGuiTextFilter_Build(ImGuiTextFilter* self);                                                                  // Update internal data when filter is externally edited. Automatically called by SetFilter()/Clear()
 // Helper to call InputText() + Build() when buffer is changed.
 CIMGUI_API bool ImGuiTextFilter_Draw(ImGuiTextFilter* self, const char* label /* = "Filter" */);
-CIMGUI_API bool ImGuiTextFilter_DrawWithHint(ImGuiTextFilter* self);                               // Implied label = "Filter", hint = "incl -excl"
+CIMGUI_API bool ImGuiTextFilter_DrawWithHint(ImGuiTextFilter* self);                                                           // Implied label = "Filter", hint = "incl -excl"
 CIMGUI_API bool ImGuiTextFilter_DrawWithHintEx(ImGuiTextFilter* self, const char* label /* = "Filter" */, const char* hint /* = "incl -excl" */);
 #ifndef IMGUI_DISABLE_OBSOLETE_FUNCTIONS
-CIMGUI_API bool ImGuiTextFilter_DrawFloat(ImGuiTextFilter* self, const char* label, float width);
+CIMGUI_API bool ImGuiTextFilter_DrawFloat(ImGuiTextFilter* self, const char* label, float width);  // Obsoleted in 1.93.0
 #endif // #ifndef IMGUI_DISABLE_OBSOLETE_FUNCTIONS
 
 // Helper: Growable text buffer for logging/accumulating text
